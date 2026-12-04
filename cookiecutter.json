@@ -1,8 +1,8 @@
 {
-  "author": "Florian Maas",
-  "email": "foo@email.com",
-  "author_github_handle": "fpgmaas",
+  "author": "Researcher fullname",
+  "email": "researcher@email.com",
+  "author_github_handle": "github_username",
   "project_name": "example-project",
   "project_slug": "{{cookiecutter.project_name|lower|replace('-', '_')}}",
-  "project_description": "This is a template repository for Python projects that use uv for their dependency management."
+  "project_description": "This is a template repository for PRISM maturity-level-2 packages."
 }

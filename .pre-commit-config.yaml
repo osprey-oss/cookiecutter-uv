@@ -1,6 +1,15 @@
 repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--exit-non-zero-on-fix, --config=pyproject.toml]
+        exclude: ^{{cookiecutter.project_name}}
+      - id: ruff-format
+        args: [--config=pyproject.toml]
+        exclude: ^{{cookiecutter.project_name}}
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: "v6.0.0"
+    rev: v4.5.0
     hooks:
       - id: check-case-conflict
       - id: check-merge-conflict
@@ -15,13 +24,3 @@ repos:
         exclude: ^{{cookiecutter.project_name}}/
       - id: check-yaml
         exclude: ^{{cookiecutter.project_name}}/
-
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.15.7"
-    hooks:
-      - id: ruff-check
-        args: [--exit-non-zero-on-fix, --config=pyproject.toml]
-        exclude: ^{{cookiecutter.project_name}}
-      - id: ruff-format
-        args: [--config=pyproject.toml]
-        exclude: ^{{cookiecutter.project_name}}
