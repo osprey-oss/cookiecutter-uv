@@ -1,5 +1,5 @@
-from {{cookiecutter.project_slug}}.foo import foo
+from {{cookiecutter.project_slug}} import __version__
 
 
-def test_foo():
-    assert foo("foo") == "foo"
+def test_version():
+    assert __version__ is not None

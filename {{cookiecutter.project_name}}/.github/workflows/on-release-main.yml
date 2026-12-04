@@ -5,7 +5,6 @@ on:
     types: [published]
 
 jobs:
-{% if cookiecutter.publish_to_pypi == "y" %}
   set-version:
     runs-on: ubuntu-24.04
     steps:
@@ -51,12 +50,9 @@ jobs:
         run: uv publish
         env:
           UV_PUBLISH_TOKEN: {% raw %}${{ secrets.PYPI_TOKEN }}{% endraw %}
-{% endif %}
-{%- if cookiecutter.docs_tool in ["mkdocs", "zensical"] %}
+
   deploy-docs:
-    {%- if cookiecutter.publish_to_pypi == "y" %}
     needs: publish
-    {%- endif %}
     permissions:
       contents: read
       pages: write
@@ -73,7 +69,7 @@ jobs:
         uses: ./.github/actions/setup-python-env
 
       - name: Build documentation
-        run: uv run {{ cookiecutter.docs_tool }} build --clean
+        run: uv run mkdocs build --clean
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
@@ -83,4 +79,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-{% endif %}

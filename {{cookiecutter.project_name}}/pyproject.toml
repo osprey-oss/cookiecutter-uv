@@ -5,13 +5,11 @@ description = "{{cookiecutter.project_description}}"
 authors = [{ name = "{{cookiecutter.author}}", email = "{{cookiecutter.email}}" }]
 readme = "README.md"
 keywords = ['python']
-requires-python = ">=3.10,<4.0"
+requires-python = ">=3.12,<4.0"
 classifiers = [
     "Intended Audience :: Developers",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
@@ -19,75 +17,51 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://{{cookiecutter.author_github_handle}}.github.io/{{cookiecutter.project_name}}/"
-Repository = "https://github.com/{{cookiecutter.author_github_handle}}/{{cookiecutter.project_name}}"
-Documentation = "https://{{cookiecutter.author_github_handle}}.github.io/{{cookiecutter.project_name}}/"
+Homepage = "https://prism-oncology.github.io/{{cookiecutter.project_slug}}/"
+Repository = "https://github.com/prism-oncology/{{cookiecutter.project_slug}}"
+Documentation = "https://prism-oncology.github.io/{{cookiecutter.project_slug}}/"
 
 [dependency-groups]
 dev = [
-    "pytest>=9.0.2",
-    "pre-commit>=4.5.1",
-    "tox-uv>=1.33.4",
-    {% if cookiecutter.deptry == 'y' %}"deptry>=0.25.1",{% endif %}
-    {% if cookiecutter.type_checker == "mypy" -%}
-        "mypy>=1.19.1",
-    {%- elif cookiecutter.type_checker == "ty" -%}
-        "ty>=0.0.24",
-    {%- endif %}
-    {% if cookiecutter.codecov == 'y' %}"pytest-cov>=7.0.0",{% endif %}
-    "ruff>=0.15.7",
-    {%- if cookiecutter.docs_tool in ['mkdocs', 'zensical'] %}
-    {%- if cookiecutter.docs_tool == 'mkdocs' %}
-    "mkdocs>=1.6.1",
-    "mkdocs-material>=9.7.6",
-    "mkdocstrings[python]>=1.0.3",
-    {%- endif %}
-    {%- if cookiecutter.docs_tool == 'zensical' %}
-    "zensical>=0.0.26",
-    "mkdocstrings-python>=1.0.3",
-    {%- endif %}
-    {%- endif %}
+    "ruff>=0.11.4",
+    "ty>=0.0.96",
+    "pre-commit>=3.8.0",
+    "pytest>=7.1.3",
+    "pytest-cov>=5.0.0",
+    "poethepoet>=0.38.0",
+    "ipykernel>=6.22.0",
+    "ipywidgets>=8.1.2",
+    "mkdocs-material>=8.5.6",
+    "mkdocs-jupyter>=0.21.0",
+    "mkdocstrings>=0.19.0",
+    "mkdocstrings-python>=0.7.1",
 ]
+
+[tool.hatch.build.targets.sdist]
+include = ["{{cookiecutter.project_slug}}"]
+
+[tool.hatch.build.targets.wheel]
+include = ["{{cookiecutter.project_slug}}"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-{% if cookiecutter.layout == "src" -%}
-[tool.hatch.build.targets.wheel]
-packages = ["src/{{cookiecutter.project_slug}}"]
-{%- else -%}
-[tool.hatch.build.targets.wheel]
-packages = ["{{cookiecutter.project_slug}}"]
-{%- endif %}
-
-{% if cookiecutter.type_checker == "mypy" -%}
-[tool.mypy]
-files = [
-    {%- if cookiecutter.layout == "src" -%}
-    "src"
-    {%- else -%}
-    "{{cookiecutter.project_slug}}"
-    {%- endif -%}
-]
-disallow_untyped_defs = true
-disallow_any_unimported = true
-no_implicit_optional = true
-check_untyped_defs = true
-warn_return_any = true
-warn_unused_ignores = true
-show_error_codes = true
-{%- else -%}
-[tool.ty.environment]
-python = "./.venv"
-python-version = "3.10"
-{%- endif %}
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+python_files = "test_*.py"
+markers = ["slow: slowest tests"]
+
+[tool.ty.src]
+include = ["{{cookiecutter.project_slug}}"]
+
+[tool.ty.rules]
+unresolved-attribute = "ignore"
+no-matching-overload = "ignore"
+invalid-method-override = "ignore"
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py312"
 line-length = 120
 fix = true
 
@@ -112,7 +86,8 @@ select = [
     # mccabe
     "C90",
     # pycodestyle
-    "E", "W",
+    "E",
+    "W",
     # pyflakes
     "F",
     # pygrep-hooks
@@ -129,25 +104,21 @@ ignore = [
     "E501",
     # DoNotAssignLambda
     "E731",
+    "S101",
+    "TRY003",
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]
+"__init__.py" = ["F401", "I001"]
+"main.py" = ["F401"]
 
 [tool.ruff.format]
 preview = true
 
-{% if cookiecutter.codecov == "y" -%}
 [tool.coverage.report]
 skip_empty = true
 
 [tool.coverage.run]
 branch = true
-source = [
-    {%- if cookiecutter.layout == "src" -%}
-    "src"
-    {%- else -%}
-    "{{cookiecutter.project_slug}}"
-    {%- endif -%}
-]
-{% endif %}
+source = ["{{cookiecutter.project_slug}}"]
