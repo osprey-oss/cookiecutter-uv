@@ -16,7 +16,7 @@ This command will run the following tools:
 
 ```
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 line-length = 120
 fix = true
 select = [
@@ -92,7 +92,7 @@ exclude = [
 ```toml
 [tool.ty.environment]
 python = "./.venv"
-python-version = "3.10"
+python-version = "3.11"
 ```
 
 ## deptry

@@ -17,6 +17,8 @@ PYPI_PACKAGES = [
     "mkdocs",
     "mkdocs-material",
     "mkdocstrings",
+    "mkdocstrings-python",
+    "zensical",
     "cookiecutter",
     "pytest-cookies",
     "hatchling",
