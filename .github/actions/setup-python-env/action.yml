@@ -9,17 +9,17 @@ inputs:
   uv-version:
     description: "uv version to use"
     required: true
-    default: "0.10.12"
+    default: "0.13.15"
 
 runs:
   using: "composite"
   steps:
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: ${{ inputs.python-version }}
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v6
+      uses: astral-sh/setup-uv@v10.4.2
       with:
         version: ${{ inputs.uv-version }}
         enable-cache: "true"

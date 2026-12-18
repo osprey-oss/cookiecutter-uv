@@ -5,7 +5,7 @@
 ---
 
 [![Build status](https://img.shields.io/github/actions/workflow/status/osprey-oss/cookiecutter-uv/main.yml?branch=main)](https://github.com/osprey-oss/cookiecutter-uv/actions/workflows/main.yml?query=branch%3Amain)
-[![Supported Python versions](https://img.shields.io/badge/python-_3.10_%7C_3.11_%7C_3.12_%7C_3.13_%7C_3.14-blue?labelColor=grey&color=blue)](https://github.com/osprey-oss/cookiecutter-uv/blob/main/pyproject.toml)
+[![Supported Python versions](https://img.shields.io/badge/python-_3.11_%7C_3.12_%7C_3.13_%7C_3.14_%7C_3.15-blue?labelColor=grey&color=blue)](https://github.com/osprey-oss/cookiecutter-uv/blob/main/pyproject.toml)
 [![Docs](https://img.shields.io/badge/docs-gh--pages-blue)](https://fpgmaas.github.io/cookiecutter-uv/)
 [![License](https://img.shields.io/github/license/osprey-oss/cookiecutter-uv)](https://img.shields.io/github/license/osprey-oss/cookiecutter-uv)
 
