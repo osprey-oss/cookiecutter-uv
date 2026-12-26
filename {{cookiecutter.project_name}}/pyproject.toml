@@ -27,24 +27,24 @@ Documentation = "https://{{cookiecutter.author_github_handle}}.github.io/{{cooki
 dev = [
     "pytest>=9.2.0",
     "pre-commit>=4.7.0",
-    "tox-uv>=1.39.0",
+    "tox-uv>=1.40.1",
     {% if cookiecutter.deptry == 'y' %}"deptry>=0.25.1",{% endif %}
     {% if cookiecutter.type_checker == "mypy" -%}
-        "mypy>=2.4.1",
+        "mypy>=2.5.0",
     {%- elif cookiecutter.type_checker == "ty" -%}
-        "ty>=1.4.0",
+        "ty>=1.5.0",
     {%- endif %}
     {% if cookiecutter.codecov == 'y' %}"pytest-cov>=7.1.0",{% endif %}
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
     {%- if cookiecutter.docs_tool in ['mkdocs', 'zensical'] %}
     {%- if cookiecutter.docs_tool == 'mkdocs' %}
     "mkdocs>=1.6.1",
-    "mkdocs-material>=9.8.2",
+    "mkdocs-material>=9.8.3",
     "mkdocstrings[python]>=1.0.8",
     {%- endif %}
     {%- if cookiecutter.docs_tool == 'zensical' %}
-    "zensical>=0.1.6",
-    "mkdocstrings-python>=2.0.11",
+    "zensical>=0.1.8",
+    "mkdocstrings-python>=2.0.12",
     {%- endif %}
     {%- endif %}
 ]

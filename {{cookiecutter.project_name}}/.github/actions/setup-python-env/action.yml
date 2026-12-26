@@ -9,7 +9,7 @@ inputs:
   uv-version:
     description: "uv version to use"
     required: true
-    default: "0.13.15"
+    default: "0.14.0"
 
 runs:
   using: "composite"
